@@ -1,1 +1,182 @@
 
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07111d">
+  <title>ARGOS ACADEMY | آکادمی آرگوس</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="background-grid"></div>
+  <div class="scanline"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#" onclick="showPage('home')">
+      <span class="brand-mark">A</span>
+      <span>ARGOS <small>ACADEMY</small></span>
+    </a>
+    <button class="menu-button" id="menuButton" aria-label="باز کردن منو">☰</button>
+    <nav id="navigation">
+      <button onclick="showPage('home')">خانه</button>
+      <button onclick="showPage('library')">کتابخانه</button>
+      <button onclick="showPage('exam')">آزمون</button>
+      <button onclick="showPage('about')">درباره آرگوس</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- صفحه ورود -->
+    <section id="home" class="page active">
+      <div class="hero">
+        <div class="system-label">ARGOS DEFENSE & KNOWLEDGE SYSTEM</div>
+
+        <div class="logo-stage">
+          <div class="logo-glow"></div>
+          <div class="wing wing-left">⟪</div>
+          <div class="main-logo">A</div>
+          <div class="wing wing-right">⟫</div>
+        </div>
+
+        <h1 class="hero-title">ARGOS</h1>
+        <div class="hero-subtitle">A C A D E M Y</div>
+        <p class="hero-description">
+          دانش، آگاهی و امنیت؛ مسیر قدرت آرگوس
+        </p>
+
+        <div class="hero-actions">
+          <button class="primary-button" onclick="showPage('library')">
+            ورود به آکادمی
+          </button>
+          <button class="secondary-button" onclick="showPage('about')">
+            درباره ما
+          </button>
+        </div>
+        <div class="system-status"><span></span> SYSTEM ONLINE</div>
+      </div>
+    </section>
+
+    <!-- کتابخانه -->
+    <section id="library" class="page">
+      <div class="section-heading">
+        <span class="eyebrow">ARGOS KNOWLEDGE CENTER</span>
+        <h2>کتابخانه آموزشی آرگوس</h2>
+        <p>جزوه‌ها و آموزش‌های آکادمی را از این بخش مطالعه کن.</p>
+      </div>
+
+      <div class="lesson-grid">
+        <article class="lesson-card">
+          <div class="card-number">01</div>
+          <div class="card-icon">◈</div>
+          <span class="card-tag">SECURITY</span>
+          <h3>مهندسی اجتماعی و اهمیت آن در امنیت</h3>
+          <p>آشنایی با روش‌های فریب، نشانه‌های هشدار و راهکارهای دفاعی.</p>
+          <button class="primary-button" onclick="openLesson()">مطالعه جزوه</button>
+        </article>
+
+        <article class="lesson-card coming-soon">
+          <div class="card-number">02</div>
+          <div class="card-icon">⌘</div>
+          <span class="card-tag">CYBER SECURITY</span>
+          <h3>مبانی امنیت سایبری</h3>
+          <p>این جزوه در نسخه بعدی به کتابخانه اضافه می‌شود.</p>
+          <span class="coming-label">به‌زودی</span>
+        </article>
+
+        <article class="lesson-card coming-soon">
+          <div class="card-number">03</div>
+          <div class="card-icon">⌁</div>
+          <span class="card-tag">NETWORK</span>
+          <h3>آشنایی با شبکه</h3>
+          <p>مفاهیم پایه شبکه و آشنایی با ساختار ارتباطات.</p>
+          <span class="coming-label">به‌زودی</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- مطالعه جزوه -->
+    <section id="reader" class="page">
+      <div class="reader-heading">
+        <button class="back-button" onclick="showPage('library')">← بازگشت به کتابخانه</button>
+        <span class="eyebrow">ARGOS ACADEMY / LESSON 01</span>
+        <h2>مهندسی اجتماعی و اهمیت آن در امنیت</h2>
+        <p>برای مطالعه، فصل‌ها را انتخاب کن یا از دکمه بعدی استفاده کن.</p>
+      </div>
+
+      <div class="reader-layout">
+        <aside class="chapter-panel">
+          <h3>فهرست فصل‌ها</h3>
+          <div id="chapterList"></div>
+        </aside>
+
+        <article class="slide-panel">
+          <div class="progress-info">
+            <span id="chapterCounter">فصل ۱ از ۱۶</span>
+            <span id="progressPercent">۶٪</span>
+          </div>
+          <div class="progress-track">
+            <div id="progressBar"></div>
+          </div>
+
+          <div id="slideContent" class="slide-content"></div>
+
+          <div class="slide-controls">
+            <button class="secondary-button" id="prevChapter">فصل قبلی</button>
+            <button class="primary-button" id="nextChapter">فصل بعدی</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- آزمون -->
+    <section id="exam" class="page">
+      <div class="section-heading">
+        <span class="eyebrow">ARGOS ASSESSMENT CENTER</span>
+        <h2>آزمون مهندسی اجتماعی</h2>
+        <p>به پرسش‌ها پاسخ بده و در پایان نتیجه را مشاهده کن.</p>
+      </div>
+
+      <div class="exam-panel">
+        <div id="quizQuestions"></div>
+        <div class="exam-actions">
+          <button class="primary-button" id="submitExam">ثبت نهایی و مشاهده نتیجه</button>
+          <button class="secondary-button" id="resetExam">شروع دوباره</button>
+        </div>
+        <div id="examResult" class="exam-result" aria-live="polite"></div>
+
+        <div class="written-section">
+          <h3>پاسخ تشریحی</h3>
+          <label for="writtenAnswer">به نظر تو چرا آموزش امنیتی در برابر مهندسی اجتماعی اهمیت دارد؟</label>
+          <textarea id="writtenAnswer" rows="5" placeholder="پاسخ خود را اینجا بنویس..."></textarea>
+          <p class="small-note">پاسخ تشریحی در این نسخه فقط در همین مرورگر نمایش داده می‌شود و به سرور ارسال نمی‌شود.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- درباره -->
+    <section id="about" class="page">
+      <div class="about-panel">
+        <span class="eyebrow">ABOUT ARGOS</span>
+        <h2>ARGOS ACADEMY</h2>
+        <p>
+          آکادمی آرگوس فضایی برای یادگیری، افزایش آگاهی و تقویت دانش
+          در زمینه فناوری و امنیت است.
+        </p>
+        <p>
+          هدف این مجموعه، آموزش مسئولانه، شناخت تهدیدها و یادگیری
+          راهکارهای پیشگیری و دفاع است.
+        </p>
+        <button class="primary-button" onclick="showPage('library')">مشاهده جزوه‌ها</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>ARGOS ACADEMY</span>
+    <span>LEARN • PREVENT • PROTECT</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
